@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Desa Yogi. One typeface: Montserrat, the face the wordmark is drawn
+   from (Light 300 for display, matching the logo's stroke). Colours from
+   the brand palette on desayogi.com: sage #83B3AD, sand #CDBCAB, stone
+   #F4F2EE, pale sage #C0D8D5, olive #88893C; ink and forest deepened
+   from the sage for contrast.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-paper: #f4f2ee;
+  --color-paper-2: #ebe7df;
+  --color-ink: #1e2b28;
+  --color-muted: #56615d;
+  --color-sage: #83b3ad;
+  --color-sage-deep: #3f6b65;
+  --color-sage-pale: #c0d8d5;
+  --color-sand: #cdbcab;
+  --color-forest: #22302c;
+  --color-forest-2: #18221f;
+  --color-olive: #88893c;
+
+  --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+
+  --text-mega: clamp(3rem, min(9vw, 13.5svh), 10rem);
+  --text-mega--line-height: 0.92;
+  --text-mega--letter-spacing: -0.045em;
+  --text-display: clamp(2.5rem, min(6.4vw, 10.5svh), 7rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.04em;
+  --text-h2: clamp(2rem, min(4.4vw, 7.6svh), 4.75rem);
+  --text-h2--line-height: 1;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h3: clamp(1.375rem, min(2.2vw, 3.9svh), 2.375rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: clamp(1.0625rem, min(1.3vw, 2.4svh), 1.3125rem);
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.18em;
+
+  --radius-card: 22px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+:root {
+  --header-h: 68px;
+  --gutter: clamp(16px, 3vw, 44px);
+  --col-gap: clamp(12px, 1.6vw, 24px);
+  --section-y: clamp(64px, 7.5vw, 112px);
+  /* one "frame" = the viewport below the header; every section fills exactly one on laptops and desktops */
+  --frame-pad: clamp(20px, 4.4svh, 60px);
+  --frame-h: calc(100svh - var(--header-h));
+  --frame-inner: calc(var(--frame-h) - 2 * var(--frame-pad));
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  font-weight: 400;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: var(--header-h);
+}
+
+main section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 300;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--color-sage);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-sage);
+}
+
+/* Layout helpers ---------------------------------------------------- */
+@utility wrap {
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  max-width: 1720px;
+}
+
+@utility grid-page {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* A section that fills one frame below the header from 1024px up; phones keep a natural flow. */
+@utility frame {
+  padding-block: var(--section-y);
+  @media (width >= 64rem) {
+    min-height: var(--frame-h);
+    padding-block: var(--frame-pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Natural paper grain for the colour fields, baked at low opacity. */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* The studio's own wordmark, used as a mask so it can take any colour. */
+  .logo-mark {
+    display: block;
+    aspect-ratio: 1400 / 192;
+    background-color: currentColor;
+    -webkit-mask: url("/images/logo-desa-yogi.png") no-repeat center / contain;
+    mask: url("/images/logo-desa-yogi.png") no-repeat center / contain;
+  }
+
+  .label {
+    font-size: var(--text-label);
+    line-height: 1.3;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    min-height: 52px;
+    padding: 0 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 140ms var(--ease-out),
+      color 300ms ease,
+      background-color 300ms ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  /* a fill that rises from below on hover */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--btn-fill, var(--color-ink));
+    transform: translateY(101%);
+    transition: transform 450ms var(--ease-out);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+  }
+  .btn-sage {
+    background: var(--color-sage);
+    color: var(--color-ink);
+    --btn-fill: var(--color-paper);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    --btn-fill: var(--color-sage-deep);
+  }
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    --btn-fill: var(--color-sage);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: currentColor;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+    --btn-fill: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .btn-icon {
+    min-height: 48px;
+    width: 48px;
+    padding: 0;
+    letter-spacing: 0;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* Motion layer ------------------------------------------------------
+   Content is visible by default. Only when JS has run (html.js) and the
+   visitor has not asked for reduced motion do elements start hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 900ms var(--ease-out),
+      transform 1000ms var(--ease-out);
+    transition-delay: calc(var(--d, 0) * 90ms);
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-line] > span {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    transition: transform 1100ms var(--ease-out);
+    transition-delay: calc(200ms + var(--d, 0) * 120ms);
+  }
+  .js [data-line].is-in > span {
+    transform: none;
+  }
+
+  /* hero reel: on arrival the first photographs rise panel by panel; after that each
+     new one rises over the last while the outgoing one lifts and dims */
+  .js [data-hero-img]:not(.is-in) .reel-shot {
+    clip-path: inset(100% 0 0 0);
+  }
+  .js [data-hero-img]:not(.is-in) .reel-shot img {
+    transform: scale(1.14);
+  }
+  .js [data-hero-img]:not(.is-in) .reel-caption {
+    opacity: 0;
+  }
+  .reel-shot[data-state="in"] {
+    transition: clip-path 1500ms var(--ease-in-out) calc(var(--c) * 160ms);
+  }
+  .reel-shot[data-state="in"] img {
+    transition: transform 9000ms var(--ease-soft) calc(var(--c) * 160ms);
+  }
+  .reel-shot[data-state="out"] img {
+    transform: translate3d(0, -7%, 0);
+    transition: transform 1500ms var(--ease-in-out) calc(var(--c) * 160ms);
+  }
+  .reel-shot[data-state="out"]::after {
+    opacity: 0.6;
+    transition: opacity 1500ms var(--ease-in-out) calc(var(--c) * 160ms);
+  }
+  .js [data-hero-img].is-in .reel-caption {
+    animation: reel-caption 900ms var(--ease-out) both;
+    animation-delay: calc(900ms + var(--c) * 160ms);
+  }
+}
+
+/* Hero reel resting states (also the reduced-motion view) */
+.reel-shot {
+  clip-path: inset(100% 0 0 0);
+}
+.reel-shot[data-state="in"],
+.reel-shot[data-state="out"] {
+  clip-path: inset(0);
+}
+.reel-shot[data-state="in"] {
+  z-index: 2;
+}
+.reel-shot[data-state="out"] {
+  z-index: 1;
+}
+.reel-shot img {
+  transform: scale(1.14);
+}
+.reel-shot[data-state="in"] img {
+  transform: none;
+}
+.reel-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-forest);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes reel-caption {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+[data-line] {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
